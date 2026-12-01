@@ -17,7 +17,6 @@ from urllib.request import Request, urlopen
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "web/data"
-MIRROR_CREDIT = "https://github.com/r2barati/publicsalaries-data"
 
 
 def download(url):
@@ -150,7 +149,9 @@ def run(cache=None):
             table = summarize(content, province, year, config["minimum_group"])
             entry = {"province":province, "year":year, "count":table.pop("count"), "median":table.pop("median"), "page":page, "csv":url}
             if digest:
-                entry["mirror"] = MIRROR_CREDIT
+                source = config["ontario"][str(year)]
+                entry["mirror"] = source["mirror_credit"]
+                entry["mirror_name"] = source["mirror_name"]
             editions.append(entry)
             write_json(stage / f"{province.lower()}-{year}.json", table)
         count = sum(e["count"] for e in editions)

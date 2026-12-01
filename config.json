@@ -12,20 +12,40 @@
       "page": "https://data.ontario.ca/dataset/public-sector-salary-disclosure-2020",
       "url": "https://data.ontario.ca/dataset/f4fbffef-aed0-404f-8e77-da8eb9cdea1e/resource/23172a73-7b85-49bd-9064-d600d2b21d37/download/en-2020-pssd-compendium.csv"
     },
+    "2021": {
+      "mirror": "https://raw.githubusercontent.com/Sanyabansal115/OPS-Ministries-Compensation-Analysis/615c5b6eb24a06004aa07d4df166f1067a5c892a/tbs-pssd-compendium-salary-disclosed-2021-en-utf-8-2023-01-05.csv",
+      "mirror_credit": "https://github.com/Sanyabansal115/OPS-Ministries-Compensation-Analysis",
+      "mirror_name": "OPS Ministries Compensation Analysis",
+      "sha256": "339cdedfcc8b08533051b5fa27961c648c4eb5954902df030308b70e0a7f9da9",
+      "page": "https://www.ontario.ca/public-sector-salary-disclosure/2021/all-sectors-and-seconded-employees/"
+    },
+    "2022": {
+      "mirror": "https://raw.githubusercontent.com/Sanyabansal115/OPS-Ministries-Compensation-Analysis/615c5b6eb24a06004aa07d4df166f1067a5c892a/tbs-pssd-compendium-salary-disclosed-2022-en-utf-8-2024-01-19.csv",
+      "mirror_credit": "https://github.com/Sanyabansal115/OPS-Ministries-Compensation-Analysis",
+      "mirror_name": "OPS Ministries Compensation Analysis",
+      "sha256": "fc679e661a6b56ce93f0ee87b8b1f2e754a0ce16e46e07336aeb0293984339e2",
+      "page": "https://www.ontario.ca/public-sector-salary-disclosure/2022/all-sectors-and-seconded-employees/"
+    },
     "2023": {
       "page": "https://www.ontario.ca/public-sector-salary-disclosure/2023/all-sectors-and-seconded-employees/",
       "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2023.csv",
-      "sha256": "0dbd6dcca7c8677ab00e477f2072951c3ba6aec9758343b106cba905ff96bc16"
+      "sha256": "0dbd6dcca7c8677ab00e477f2072951c3ba6aec9758343b106cba905ff96bc16",
+      "mirror_credit": "https://github.com/r2barati/publicsalaries-data",
+      "mirror_name": "PublicSalaries"
     },
     "2024": {
       "page": "https://www.ontario.ca/public-sector-salary-disclosure/2024/all-sectors-and-seconded-employees/",
       "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2024.csv",
-      "sha256": "0bb54e49abc1c9453a0f994649d5975782b8f9f6f6b4384b8b3d827cb01fe676"
+      "sha256": "0bb54e49abc1c9453a0f994649d5975782b8f9f6f6b4384b8b3d827cb01fe676",
+      "mirror_credit": "https://github.com/r2barati/publicsalaries-data",
+      "mirror_name": "PublicSalaries"
     },
     "2025": {
       "page": "https://www.ontario.ca/public-sector-salary-disclosure/2025/all-sectors-and-seconded-employees/",
       "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2025.csv",
-      "sha256": "95f3afb80859bae07c359f5f91504eb168fab7ac87906d2b471f969aee2bcea6"
+      "sha256": "95f3afb80859bae07c359f5f91504eb168fab7ac87906d2b471f969aee2bcea6",
+      "mirror_credit": "https://github.com/r2barati/publicsalaries-data",
+      "mirror_name": "PublicSalaries"
     }
   },
   "results": [

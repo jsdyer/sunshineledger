@@ -45,7 +45,7 @@ async function loadEdition() {
     const groups = await get(province.toLowerCase() + '-' + edition.year);
     if (version !== state.request) return;
     state.groups = groups;
-    $('source').replaceChildren(link('Official disclosure',edition.page),' · ',link(edition.mirror ? 'CSV via PublicSalaries' : 'Source CSV',edition.csv));
+    $('source').replaceChildren(link('Official disclosure',edition.page),' · ',link(edition.mirror ? 'CSV via ' + edition.mirror_name : 'Source CSV',edition.csv));
     resetSearch();
   } catch {
     if (version === state.request) $('status').textContent = 'This edition could not load. Try another edition or open a saved salary history below.';

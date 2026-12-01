@@ -12,7 +12,7 @@ def load(path):
 
 
 def source(e):
-    caption = "CSV via PublicSalaries" if "mirror" in e else "Source CSV"
+    caption = "CSV via " + escape(e["mirror_name"]) if "mirror" in e else "Source CSV"
     return f'<a href="{escape(e["page"])}">Official disclosure</a> · <a href="{escape(e["csv"])}">{caption}</a>'
 
 
