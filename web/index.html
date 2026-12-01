@@ -1,40 +1,21 @@
-<!doctype html>
-<html lang="en-CA">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="{{DESCRIPTION}}">
-  <title>{{TITLE}} · CoolCode</title>
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.mjs"></script>
-  {{VISIT_COUNTER}}
-</head>
-<body data-tool-id="{{TOOL_ID}}">
-  <a class="skip" href="#main">Skip to content</a>
-  <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="{{SOURCE_URL}}">Source &amp; instructions ↗</a></header>
-  <main id="main">
-    <h1>{{TITLE}}</h1>
-    <p class="intro">{{DESCRIPTION}}</p>
-    {{COMMITMENTS}}
-    <section aria-labelledby="example-title">
-      <h2 id="example-title">Remove duplicate lines</h2>
-      <p>Edit the city names or paste your own list, one item per line. The first copy of each line keeps its place.</p>
-      <p id="status" role="status" aria-live="polite">3 unique lines. 1 duplicate removed.</p>
-      <div class="panels">
-        <div><label for="input">Original lines</label><textarea id="input" rows="5" maxlength="100000" spellcheck="false" placeholder="Paste one item per line">Halifax
-Langley
-Halifax
-Vancouver</textarea></div>
-        <div><label for="output">Cleaned lines</label><textarea id="output" rows="5" readonly spellcheck="false">Halifax
-Langley
-Vancouver</textarea></div>
-      </div>
-      <div class="actions"><button id="sample" type="button">Restore example</button><button id="clear" type="button">Clear</button><button id="copy" type="button" hidden>Copy result</button></div>
-      <noscript><p>This tool needs JavaScript to process your text. The source is available above.</p></noscript>
-    </section>
-    <!-- common-use-links -->
-    <aside aria-label="Privacy"><strong>Stays on your device.</strong> The browser processes your text in this tab. Reloading clears it.</aside>
-  </main>
-  <footer>Part of <a href="https://coolcode.ca/">the CoolCode collection</a>. {{ISSUE_LINK}}</footer>
-</body>
-</html>
+<!doctype html><html lang="en-CA"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="{{DESCRIPTION}}"><title>Ontario and B.C. public salary disclosures by job title and employer · CoolCode</title>
+<link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
+<body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
+<header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./results/">Salary histories</a></header>
+<main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
+<section class="lookup" aria-labelledby="explore"><h2 id="explore">Search the disclosures</h2>
+<div class="selectors"><label>Province<select id="province"><option value="ON">Ontario</option><option value="BC">British Columbia</option></select></label>
+<label>Edition<select id="edition">@@OPTIONS@@</select></label><label>Group by<select id="kind"><option value="titles">Job title</option><option value="employers">Employer</option></select></label></div>
+<label for="query">Find a group</label><input id="query" type="search" value="Registered Nurse" placeholder="Search a title or employer" autocomplete="off">
+<p id="context">@@CONTEXT@@</p><p id="status" role="status" aria-live="polite">@@STATUS@@</p>
+<div class="ledger"><table><thead><tr><th id="group-head" scope="col">Job title</th><th scope="col">Rows</th><th scope="col">Median salary</th></tr></thead><tbody id="rows">@@TABLE@@</tbody></table></div>
+<button id="more" type="button" hidden>Show more groups</button><p id="source">@@SOURCE@@</p>
+<noscript>The table shows a saved example. Read the salary histories below for full annual comparisons.</noscript>
+</section><section><h2>Salary histories</h2>@@LINKS@@</section>
+<section><h2>What the figures cover</h2><p>Ontario lists salary paid to employees earning at least $100,000 in a calendar year. Taxable benefits are a separate column and are excluded. B.C.’s Consolidated Revenue Fund “Other Employees” schedule lists gross salary of at least $75,000 in the fiscal year ending March 31. It covers a narrower set of employees and supplies job titles only.</p>
+<p>Each count is a number of published rows. The median is the midpoint of the disclosed salaries, rounded to the nearest Canadian dollar. Groups require at least @@MIN@@ rows. Titles follow the publisher’s spelling. Pay below the disclosure threshold falls outside these comparisons. Amounts are in dollars of the year shown.</p>
+<p>Salary files checked <time>@@CHECKED@@</time>. Search text stays in your browser.</p></section>
+<nav class="related" aria-label="Related tools"><a href="https://coolcode.ca/wagewindow/">Wage Window</a><a href="https://coolcode.ca/ask/#disclosed-pay">Ask the Record</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></nav>
+<!-- common-use-links --></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · {{ISSUE_LINK}}</footer></body></html>

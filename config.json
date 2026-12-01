@@ -1,0 +1,54 @@
+{
+  "minimum_group": 5,
+  "bc_first_year": 2019,
+  "bc_dataset": "https://catalogue.data.gov.bc.ca/dataset/crf-detailed-schedules-of-payments-employees-with-a-gross-salary-of-75-000-or-more",
+  "bc_api": "https://catalogue.data.gov.bc.ca/api/3/action/package_show?id=crf-detailed-schedules-of-payments-employees-with-a-gross-salary-of-75-000-or-more",
+  "ontario": {
+    "2019": {
+      "page": "https://data.ontario.ca/dataset/public-sector-salary-disclosure-2019",
+      "url": "https://data.ontario.ca/dataset/3cc8129f-377a-4377-85b2-bedc83a75de9/resource/42130f2c-ed1e-4e19-96c1-c4048e4e86c9/download/en-2019-pssd-compendium.csv"
+    },
+    "2020": {
+      "page": "https://data.ontario.ca/dataset/public-sector-salary-disclosure-2020",
+      "url": "https://data.ontario.ca/dataset/f4fbffef-aed0-404f-8e77-da8eb9cdea1e/resource/23172a73-7b85-49bd-9064-d600d2b21d37/download/en-2020-pssd-compendium.csv"
+    },
+    "2023": {
+      "page": "https://www.ontario.ca/public-sector-salary-disclosure/2023/all-sectors-and-seconded-employees/",
+      "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2023.csv",
+      "sha256": "0dbd6dcca7c8677ab00e477f2072951c3ba6aec9758343b106cba905ff96bc16"
+    },
+    "2024": {
+      "page": "https://www.ontario.ca/public-sector-salary-disclosure/2024/all-sectors-and-seconded-employees/",
+      "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2024.csv",
+      "sha256": "0bb54e49abc1c9453a0f994649d5975782b8f9f6f6b4384b8b3d827cb01fe676"
+    },
+    "2025": {
+      "page": "https://www.ontario.ca/public-sector-salary-disclosure/2025/all-sectors-and-seconded-employees/",
+      "mirror": "https://raw.githubusercontent.com/r2barati/publicsalaries-data/54c5f902b5da6dcbf92bc5fc6c49330c86eb6041/data/ontario-pssd-2025.csv",
+      "sha256": "95f3afb80859bae07c359f5f91504eb168fab7ac87906d2b471f969aee2bcea6"
+    }
+  },
+  "results": [
+    {
+      "slug": "ontario-registered-nurse",
+      "heading": "Registered nurse pay on Ontario’s Sunshine List",
+      "province": "ON",
+      "kind": "titles",
+      "group": "Registered Nurse"
+    },
+    {
+      "slug": "bc-child-protection-worker",
+      "heading": "Child protection worker pay in B.C. public accounts",
+      "province": "BC",
+      "kind": "titles",
+      "group": "Child Protection Worker"
+    },
+    {
+      "slug": "ontario-city-of-toronto",
+      "heading": "City of Toronto pay on Ontario’s Sunshine List",
+      "province": "ON",
+      "kind": "employers",
+      "group": "City Of Toronto"
+    }
+  ]
+}

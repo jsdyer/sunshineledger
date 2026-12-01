@@ -15,6 +15,7 @@ class BuildTests(unittest.TestCase):
         self.addCleanup(self.temporary.cleanup)
         self.root = Path(self.temporary.name)
         shutil.copytree(ROOT / "web", self.root / "web")
+        shutil.copyfile(ROOT / "config.json", self.root / "config.json")
         shutil.copyfile(ROOT / "tool.json", self.root / "tool.json")
         shutil.copyfile(ROOT / "README.md", self.root / "README.md")
 
@@ -84,7 +85,7 @@ class BuildTests(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     build(self.root)
         manifest.write_text('[{"slug":"data","title":"Data","description":"Some data"}]')
-        (self.root / "web/data").mkdir()
+        (self.root / "web/data").mkdir(exist_ok=True)
         with self.assertRaisesRegex(ValueError, "collides"):
             build(self.root)
 

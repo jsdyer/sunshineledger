@@ -1,21 +1,14 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { cleanLines } from '../web/model.mjs';
-test('trims, removes blanks and preserves first-seen order', () => {
-  assert.deepEqual(cleanLines('  Halifax\nLangley\nHalifax\n\nVancouver  '), {
-    text: 'Halifax\nLangley\nVancouver', count: 3, removed: 1,
-  });
+import {searchGroups, context, editionLabel} from '../web/model.mjs';
+const samples=[['Nurse Practitioner',70,120050],['Registered Nurse',22,104000],['Police Constable',75,110000]];
+test('filters words in either order and preserves row order',()=>{
+  assert.deepEqual(searchGroups(samples,'Regist nurse'),[samples[1]]);
+  assert.deepEqual(searchGroups(samples,'nurse'),samples.slice(0,2));
+  assert.deepEqual(searchGroups(samples,' '),samples);
+  assert.deepEqual(searchGroups(samples,'engineer'),[]);
 });
-test('supports Windows and old Mac line endings', () => {
-  assert.equal(cleanLines('a\r\nb\ra').text, 'a\nb');
+test('distinguishes fiscal and calendar edition labels',()=>{
+  assert.match(editionLabel('BC',2026),/FY ending March 2026/);
+  assert.match(context({province:'ON',year:2025},5),/calendar year 2025.*100,000/);
 });
-test('empty text and whitespace produce an empty result', () => {
-  assert.deepEqual(cleanLines(' \n\t'), { text: '', count: 0, removed: 0 });
-});
-test('preserves case and Unicode', () => {
-  assert.equal(cleanLines('Québec\nquébec\n東京\nQuébec').text, 'Québec\nquébec\n東京');
-});
-test('treats markup as ordinary text', () => {
-  assert.equal(cleanLines('<script>alert(1)</script>\n<script>alert(1)</script>').text, '<script>alert(1)</script>');
-});
-test('rejects non-text input', () => { assert.throws(() => cleanLines(null), TypeError); });

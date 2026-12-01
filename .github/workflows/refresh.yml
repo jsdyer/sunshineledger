@@ -1,0 +1,38 @@
+name: Refresh Sunshine Ledger
+on:
+  schedule:
+    - cron: '37 11 5 * *'
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+concurrency:
+  group: refresh-salary-disclosures
+  cancel-in-progress: false
+jobs:
+  collect:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Collect and validate salary disclosures
+        run: |
+          python3 scripts/refresh.py
+          python3 -m unittest discover -s tests -v
+          python3 scripts/build.py
+      - name: Save the verified snapshot
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add web/data/
+          if ! git diff --cached --quiet; then
+            git commit -m 'Refresh public salary disclosure aggregates'
+            git push origin HEAD:main
+          fi
+      - name: Publish the snapshot
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run pages.yml --ref main

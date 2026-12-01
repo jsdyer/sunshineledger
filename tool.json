@@ -1,16 +1,42 @@
 {
-  "id": "coolcode-tool-template",
-  "title": "CoolCode Tool Starter",
-  "description": "A browser-only example that trims lines and removes exact duplicates.",
-  "category": "security",
-  "tags": ["text", "lines", "duplicates"],
-  "icon": "scan-search",
-  "url": "/coolcode-tool-template/",
-  "source": "https://github.com/jsdyer/coolcode-tool-template",
+  "id": "sunshineledger",
+  "title": "Sunshine Ledger",
+  "description": "Explore disclosed public-sector salaries by job title in Ontario and British Columbia, or by Ontario employer.",
+  "category": "explorers",
+  "tags": [
+    "salaries",
+    "public accounts",
+    "Ontario",
+    "British Columbia",
+    "disclosure"
+  ],
+  "icon": "chart-no-axes-combined",
+  "url": "/sunshineledger/",
+  "source": "https://github.com/jsdyer/sunshineledger",
   "hosting": "project",
   "access": "browser",
   "data_info": {
-    "mode": "local",
-    "detail": "The browser reads the text you paste and compares its lines."
+    "mode": "snapshot",
+    "detail": "Ontario public sector salary disclosures and British Columbia’s Consolidated Revenue Fund employee salary schedules.",
+    "cadence": "Monthly",
+    "probes": [
+      {
+        "url": "https://coolcode.ca/sunshineledger/data/status.json",
+        "label": "Salary files checked",
+        "path": [
+          "checked_at"
+        ],
+        "count_at": {
+          "path": [
+            "count"
+          ],
+          "unit": "disclosure rows across editions"
+        }
+      }
+    ]
+  },
+  "result_directory": {
+    "path": "results/",
+    "title": "Public salary disclosures by job title and employer"
   }
 }

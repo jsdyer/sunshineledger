@@ -1,40 +1,75 @@
-import { cleanLines } from './model.mjs';
-const input = document.querySelector('#input');
-const output = document.querySelector('#output');
-const status = document.querySelector('#status');
-const copy = document.querySelector('#copy');
-function update() {
-  const result = cleanLines(input.value);
-  output.value = result.text;
-  status.textContent = result.count
-    ? `${result.count} unique ${result.count === 1 ? 'line' : 'lines'}. ${result.removed} ${result.removed === 1 ? 'duplicate' : 'duplicates'} removed.`
-    : 'Paste one item per line or restore the example.';
-  copy.disabled = result.count === 0;
+import {context, editionLabel, searchGroups} from './model.mjs';
+const $ = id => document.getElementById(id);
+const number = new Intl.NumberFormat('en-CA');
+const dollars = new Intl.NumberFormat('en-CA', {style:'currency',currency:'CAD',maximumFractionDigits:0});
+const options = (el,items) => el.replaceChildren(...items.map(([value,label])=>new Option(label,value)));
+const link = (text,url) => Object.assign(document.createElement('a'),{textContent:text,href:url});
+const state = {catalogue:null,groups:null,limit:20,request:0};
+async function get(path) {
+  const response = await fetch('./data/' + path + '.json');
+  if (!response.ok) throw new Error('Unavailable snapshot');
+  return response.json();
 }
-input.addEventListener('input', update);
-document.querySelector('#sample').addEventListener('click', () => {
-  input.value = input.defaultValue;
-  update();
-});
-document.querySelector('#clear').addEventListener('click', () => {
-  input.value = '';
-  update();
-  input.focus();
-});
-if (navigator.clipboard && window.isSecureContext) {
-  copy.hidden = false;
-  copy.disabled = true;
-  copy.addEventListener('click', async () => {
-    try {
-      await navigator.clipboard.writeText(output.value);
-      status.textContent = 'Result copied.';
-    } catch {
-      output.focus();
-      output.select();
-      status.textContent = 'Copy was unavailable. The result is selected so you can copy it manually.';
+function showRows() {
+  if (!state.groups) return;
+  const rows = searchGroups(state.groups[$('kind').value],$('query').value);
+  const shown = rows.slice(0,state.limit);
+  $('rows').replaceChildren(...shown.map(([label,count,pay]) => {
+    const tr = document.createElement('tr');
+    for (const value of [label,number.format(count),dollars.format(pay)]) {
+      const td = document.createElement('td');
+      td.textContent = value;
+      tr.append(td);
     }
-  });
+    return tr;
+  }));
+  $('status').textContent = rows.length ? 'Showing ' + number.format(shown.length) + ' of ' + number.format(rows.length) + ' matching groups, ordered by disclosed rows.' : 'No matching group in this edition. Try a shorter search or another year.';
+  $('group-head').textContent = $('kind').value === 'titles' ? 'Job title' : 'Employer';
+  $('more').hidden = shown.length >= rows.length;
 }
-if (input.value) update();
-// Namespace future preference storage as coolcode:<tool-id>:<key>.
-// Do not persist pasted text or uploads by default.
+function resetSearch() {
+  state.limit = 20;
+  showRows();
+}
+async function loadEdition() {
+  const version = ++state.request;
+  const province = $('province').value;
+  const edition = state.catalogue.editions.find(e=>e.province===province && e.year===Number($('edition').value));
+  state.groups = null;
+  $('more').hidden = true;
+  $('rows').replaceChildren();
+  $('source').replaceChildren();
+  $('status').textContent = 'Loading salary groups…';
+  $('context').textContent = context(edition,state.catalogue.minimum_group);
+  try {
+    const groups = await get(province.toLowerCase() + '-' + edition.year);
+    if (version !== state.request) return;
+    state.groups = groups;
+    $('source').replaceChildren(link('Official disclosure',edition.page),' · ',link(edition.mirror ? 'CSV via PublicSalaries' : 'Source CSV',edition.csv));
+    resetSearch();
+  } catch {
+    if (version === state.request) $('status').textContent = 'This edition could not load. Try another edition or open a saved salary history below.';
+  }
+}
+function setProvince(keepQuery = false, year = '') {
+  const province = $('province').value;
+  options($('edition'),state.catalogue.editions.filter(e=>e.province===province).map(e=>[String(e.year),editionLabel(province,e.year)]));
+  if ([...$('edition').options].some(o=>o.value===year)) $('edition').value=year;
+  options($('kind'),province === 'BC' ? [['titles','Job title']] : [['titles','Job title'],['employers','Employer']]);
+  if (!keepQuery) $('query').value='';
+}
+async function start() {
+  state.catalogue = await get('status');
+  const p = new URLSearchParams(location.search);
+  if (['ON','BC'].includes(p.get('province'))) $('province').value = p.get('province');
+  setProvince(true,p.get('year'));
+  if (p.get('kind')==='employers' && $('province').value==='ON') $('kind').value='employers';
+  if (p.has('q')) $('query').value = p.get('q');
+  $('province').addEventListener('change',()=>{setProvince();loadEdition();});
+  $('edition').addEventListener('change',loadEdition);
+  $('kind').addEventListener('change',()=>{$('query').value='';resetSearch();});
+  $('query').addEventListener('input',resetSearch);
+  $('more').addEventListener('click',()=>{state.limit+=20;showRows();});
+  await loadEdition();
+}
+start().catch(()=>{$('status').textContent='Showing the saved example. Data could not load for a new search.';});
