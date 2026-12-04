@@ -1,2 +1,40 @@
 :root{color-scheme:light;--ink:#162c29;--green:#195d4e;--paper:#f6f4e9;--line:#c7cabe;--soft:#dee8d6;font-family:"Source Sans 3",system-ui,sans-serif;color:var(--ink);background:var(--paper)}
 *{box-sizing:border-box}body{margin:0}a{color:var(--green);text-underline-offset:.2em}a:hover{text-decoration-thickness:2px}.skip{position:absolute;left:-100vw;top:0}.skip:focus{left:1em;background:white}header,main,footer{max-width:64rem;margin:auto;padding:1rem clamp(1rem,4vw,3rem)}header{display:flex;justify-content:space-between;border-bottom:1px solid var(--line);font-weight:600}h1,h2{font-family:"Source Serif 4",Georgia,serif;line-height:1.1;letter-spacing:-.035em}h1{font-size:clamp(2.8rem,8vw,5rem);margin:1.1rem 0 .5rem}h2{font-size:clamp(1.65rem,4vw,2.3rem);margin:.25rem 0 1rem}.intro{font-size:clamp(1.08rem,2.5vw,1.35rem);max-width:51rem;margin:0}p,li{line-height:1.5}section{margin:2rem 0}.lookup{border-top:4px solid var(--green);background:#fffef8;padding:clamp(.85rem,3vw,2rem);box-shadow:0 3px 15px #20382c10}.selectors{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.8rem;margin-bottom:.75rem}label{display:block;font-weight:650}select,input,button{font:inherit;border:1px solid #7b8981;border-radius:.35rem;padding:.6rem .7rem;min-height:44px;color:var(--ink);background:white}select,input{width:100%;margin-top:.25rem}button{cursor:pointer;color:white;background:var(--green);margin:.7rem 0}#status{font-weight:650}table{width:100%;border-collapse:collapse;font-size:.95rem;font-variant-numeric:tabular-nums}th,td{text-align:right;padding:.58rem .45rem;border-bottom:1px solid var(--line)}th{background:var(--soft)}th:first-child,td:first-child{text-align:left;overflow-wrap:anywhere}td:not(:first-child){white-space:nowrap}.ledger{overflow-x:auto}#context,#source,footer{font-size:.91rem}footer{border-top:1px solid var(--line);padding-bottom:2rem}.related{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem}.histories{padding-left:1.3rem}.histories li{margin:.65rem 0}.latest{font:700 clamp(2.1rem,6vw,3.8rem)/1.1 Georgia,serif;color:var(--green);margin-bottom:.4rem}section p{max-width:75ch}button[hidden]{display:none}@media(max-width:520px){.selectors{grid-template-columns:1fr 1fr}.selectors label:last-child{grid-column:1/-1}td,th{font-size:.86rem;padding:.55rem .22rem}main{padding-top:.5rem}section{margin:1.4rem 0}}
+.examples{display:flex;gap:.45rem;flex-wrap:wrap;margin:0 0 1rem}
+.examples a{padding:.38rem .62rem;border:1px solid #94ad9e;border-radius:.4rem;text-decoration:none;font-size:.92rem}
+.examples a:hover{background:var(--soft)}
+.chart-controls{display:flex;align-items:center;gap:1.25rem;margin:1rem 0}
+.chart-controls label{flex:0 0 13rem}
+#history-note{font-size:.9rem;margin:0}
+td.history:not(:first-child){white-space:normal;text-align:left;width:12.6rem}
+.trend summary{cursor:pointer;color:var(--green);font-size:.84rem;list-style:none;line-height:1.45}
+.trend summary::-webkit-details-marker{display:none}
+.trend summary:hover span,.trend summary small{text-decoration:underline;text-underline-offset:.18em}
+.trend summary small{display:block;font-size:.78rem}
+.trend svg{display:block;width:9rem;height:2.7rem}
+.trend ol{padding:0;list-style:none;font-size:.8rem}
+.trend li{margin:.4rem 0}
+.trend[open]{padding:.6rem;background:#edf3eb}
+.saved-chart{max-width:36rem;color:var(--green);margin:1.2rem 0}
+.saved-chart svg{width:100%;display:block}
+.saved-chart figcaption{font-size:.88rem}
+@media(max-width:650px){
+.chart-controls{display:block}
+#history-note{margin-top:.6rem}
+.lookup table,.lookup thead,.lookup tbody{display:block}
+.lookup tr{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center}
+.lookup td,.lookup th{border:0}
+.lookup td.history:not(:first-child){grid-column:1/-1;width:100%;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+#trend-head{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
+.trend summary{display:grid;grid-template-columns:minmax(6rem,1fr) 1fr;column-gap:.65rem;align-items:center}
+.trend svg{grid-row:1/3;width:100%}
+.trend summary span,.trend summary small{font-size:.78rem}
+}
+.trend .saved-chart{margin:0;font-size:.78rem}
+.trend .saved-chart figcaption{font-size:.78rem}
+@media(max-width:650px){
+.lookup tr{grid-template-columns:minmax(0,1fr) 4.4rem 6.4rem}
+.lookup th,.lookup td{overflow-wrap:anywhere}
+.trend[open] summary small{font-size:0}
+.trend[open] summary small::after{content:"Close years";font-size:.78rem}
+}

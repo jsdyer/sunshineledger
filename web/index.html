@@ -1,21 +1,24 @@
 <!doctype html><html lang="en-CA"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="description" content="{{DESCRIPTION}}"><title>Ontario and B.C. public salary disclosures by job title and employer · CoolCode</title>
+<meta name="description" content="{{DESCRIPTION}}"><title>Canadian public salary histories by job title, employer and ministry · CoolCode</title>
 <link rel="stylesheet" href="./style.css"><script type="module" src="./app.mjs"></script>{{VISIT_COUNTER}}</head>
 <body data-tool-id="{{TOOL_ID}}"><a class="skip" href="#main">Skip to content</a>
 <header><a href="https://coolcode.ca/">← CoolCode.ca</a><a href="./results/">Salary histories</a></header>
 <main id="main"><h1>{{TITLE}}</h1><p class="intro">{{DESCRIPTION}}</p>{{COMMITMENTS}}
 <section class="lookup" aria-labelledby="explore"><h2 id="explore">Search the disclosures</h2>
-<div class="selectors"><label>Province<select id="province"><option value="ON">Ontario</option><option value="BC">British Columbia</option></select></label>
+<div class="examples" aria-label="Try a search">@@EXAMPLES@@</div><div class="selectors"><label>Province<select id="province"><option value="ON">Ontario</option><option value="BC">British Columbia</option><option value="AB">Alberta</option><option value="MB">Manitoba</option></select></label>
 <label>Edition<select id="edition">@@OPTIONS@@</select></label><label>Group by<select id="kind"><option value="titles">Job title</option><option value="employers">Employer</option></select></label></div>
-<label for="query">Find a group</label><input id="query" type="search" value="Registered Nurse" placeholder="Search a title or employer" autocomplete="off">
+<label for="query">Find a group</label><input id="query" type="search" value="Registered Nurse" placeholder="Search a title, employer or ministry" autocomplete="off">
 <p id="context">@@CONTEXT@@</p><p id="status" role="status" aria-live="polite">@@STATUS@@</p>
-<div class="ledger"><table><thead><tr><th id="group-head" scope="col">Job title</th><th scope="col">Rows</th><th scope="col">Median salary</th></tr></thead><tbody id="rows">@@TABLE@@</tbody></table></div>
+<div class="chart-controls"><label>Show history for<select id="metric"><option value="pay">Median pay (CAD)</option><option value="count">Disclosed rows</option></select></label><p id="history-note"></p></div>
+<div class="ledger"><table><thead><tr><th id="group-head" scope="col">Job title</th><th scope="col">Rows</th><th scope="col">Median (CAD)</th><th id="trend-head" scope="col">Median pay history</th></tr></thead><tbody id="rows">@@TABLE@@</tbody></table></div>
 <button id="more" type="button" hidden>Show more groups</button><p id="source">@@SOURCE@@</p>
 <noscript>The table shows a saved example. Read the salary histories below for full annual comparisons.</noscript>
 </section><section><h2>Salary histories</h2>@@LINKS@@</section>
 <section><h2>What the figures cover</h2><p>Ontario lists salary paid to employees earning at least $100,000 in a calendar year. Taxable benefits are a separate column and are excluded. B.C.’s Consolidated Revenue Fund “Other Employees” schedule lists gross salary of at least $75,000 in the fiscal year ending March 31. It covers a narrower set of employees and supplies job titles only.</p>
-<p>Each count is a number of published rows. The median is the midpoint of the disclosed salaries, rounded to the nearest Canadian dollar. Groups require at least @@MIN@@ rows. Titles follow the publisher’s spelling. Pay below the disclosure threshold falls outside these comparisons. Amounts are in dollars of the year shown.</p>
-<p>Salary files checked <time>@@CHECKED@@</time>. Search text stays in your browser.</p></section>
+<p><a href="https://www.alberta.ca/salary-disclosure">Alberta government disclosures</a> use calendar-year base salary. We exclude benefits and severance from the amount. Severance can qualify a row for disclosure even with zero base salary. We keep reported zeros. Contains information licensed under the <a href="https://open.alberta.ca/licence">Open Government Licence – Alberta</a>.</p>
+<p><a href="https://www.gov.mb.ca/openmb/infomb/pscd.html">Manitoba</a> reports total compensation. Choose calendar or fiscal groups separately. The horizontal axis uses the publisher’s edition year because reporting end dates vary. The disclosure threshold rose from $75,000 to $85,000 in 2023. We exclude 31 rows with an unknown schedule in 2021 and one missing amount in 2023. Contains information licensed under the <a href="https://www.gov.mb.ca/legal/copyright.html">Manitoba Open Data Licence</a>.</p>
+<p>Each count is a number of published rows. The median is the midpoint of the disclosed salaries, rounded to the nearest Canadian dollar. Groups require at least @@MIN@@ rows. Titles follow the publisher’s spelling. A group can change as people enter or leave disclosure. These trends cannot establish individual raises or typical pay across an occupation. Amounts are in dollars of the year shown.</p>
+<p>Last full source check <time>@@CHECKED@@</time>. Search text stays in your browser.</p></section>
 <nav class="related" aria-label="Related tools"><a href="https://coolcode.ca/wagewindow/">Wage Window</a><a href="https://coolcode.ca/ask/#disclosed-pay">Ask the Record</a><a href="{{SOURCE_URL}}">Source &amp; instructions</a></nav>
 <!-- common-use-links --></main><footer>Part of <a href="https://coolcode.ca/">CoolCode</a> · {{ISSUE_LINK}}</footer></body></html>

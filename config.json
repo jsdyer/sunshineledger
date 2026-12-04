@@ -54,21 +54,136 @@
       "heading": "Registered nurse pay on Ontario’s Sunshine List",
       "province": "ON",
       "kind": "titles",
-      "group": "Registered Nurse"
+      "group": "Registered Nurse",
+      "short": "Ontario nurses"
     },
     {
       "slug": "bc-child-protection-worker",
       "heading": "Child protection worker pay in B.C. public accounts",
       "province": "BC",
       "kind": "titles",
-      "group": "Child Protection Worker"
+      "group": "Child Protection Worker",
+      "short": "B.C. child protection"
     },
     {
       "slug": "ontario-city-of-toronto",
       "heading": "City of Toronto pay on Ontario’s Sunshine List",
       "province": "ON",
       "kind": "employers",
-      "group": "City Of Toronto"
+      "group": "City Of Toronto",
+      "short": "City of Toronto"
+    },
+    {
+      "slug": "alberta-crown-prosecutor",
+      "heading": "Alberta Crown Prosecutor base salary by year",
+      "province": "AB",
+      "kind": "titles",
+      "group": "Crown Prosecutor",
+      "short": "Alberta prosecutors"
+    },
+    {
+      "slug": "alberta-justice",
+      "heading": "Alberta Justice ministry base salary disclosures",
+      "province": "AB",
+      "kind": "employers",
+      "group": "Justice",
+      "short": ""
+    },
+    {
+      "slug": "manitoba-teacher",
+      "heading": "Manitoba teacher compensation by disclosure year",
+      "province": "MB",
+      "kind": "titles",
+      "group": "Teacher",
+      "short": "Manitoba teachers"
+    },
+    {
+      "slug": "manitoba-registered-nurse",
+      "heading": "Manitoba registered nurse compensation by year",
+      "province": "MB",
+      "kind": "titles",
+      "group": "Registered Nurse",
+      "short": ""
+    },
+    {
+      "slug": "manitoba-hydro",
+      "heading": "Manitoba Hydro compensation disclosures",
+      "province": "MB",
+      "kind": "employers",
+      "group": "Manitoba Hydro-Electric Board",
+      "short": ""
+    },
+    {
+      "slug": "manitoba-corrections",
+      "heading": "Manitoba correctional officer compensation in fiscal reports",
+      "province": "MB",
+      "kind": "fiscal_titles",
+      "group": "Correctional Off 1",
+      "short": "Manitoba corrections"
+    },
+    {
+      "slug": "manitoba-government",
+      "heading": "Government of Manitoba fiscal compensation disclosures",
+      "province": "MB",
+      "kind": "fiscal_employers",
+      "group": "Government of Manitoba",
+      "short": ""
+    },
+    {
+      "slug": "bc-crown-counsel",
+      "heading": "B.C. Crown Counsel salary by fiscal year",
+      "province": "BC",
+      "kind": "titles",
+      "group": "Crown Counsel",
+      "short": ""
+    },
+    {
+      "slug": "ontario-teacher",
+      "heading": "Ontario teacher salary disclosures by year",
+      "province": "ON",
+      "kind": "titles",
+      "group": "Teacher",
+      "short": ""
     }
-  ]
+  ],
+  "manitoba": {
+    "2020": {
+      "page": "https://www.arcgis.com/home/item.html?id=082ed750cdf146158ec13b8abc0926bd",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/MB_Public_Sector_Compensation/FeatureServer/0"
+    },
+    "2021": {
+      "page": "https://www.arcgis.com/home/item.html?id=bd919385963e400291c9cd2050d63722",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/mb_public_sector_compensation_disclosure_2021/FeatureServer/0"
+    },
+    "2022": {
+      "page": "https://www.arcgis.com/home/item.html?id=eb9088364e8a44ae9596eee457638c99",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Public_Sector_Compensation_Data/FeatureServer/0"
+    },
+    "2023": {
+      "page": "https://www.arcgis.com/home/item.html?id=12ea3bf2c8334de3b8a8b8606403af6c",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/PublicCompensationData2023/FeatureServer/0"
+    },
+    "2024": {
+      "page": "https://www.arcgis.com/home/item.html?id=fae3df8ffddd49aba94473935d9e9301",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/2024_Public_Compensation_Data/FeatureServer/0"
+    },
+    "2025": {
+      "page": "https://www.arcgis.com/home/item.html?id=2039baf09717479cb951040dfb209547",
+      "layer": "https://services.arcgis.com/mMUesHYPkXjaFGfS/arcgis/rest/services/Public_Sector_Compensation_Disclosure_2025/FeatureServer/0"
+    }
+  },
+  "alberta": {
+    "page": "https://www.alberta.ca/salary-disclosure",
+    "url": "https://salaries.dataservices.alberta.ca/files/alberta-salary-disclosure.csv",
+    "api": "https://salaries.dataservices.alberta.ca/SalariesDataService.svc/SalariesData",
+    "years": {
+      "2019": null,
+      "2020": null,
+      "2021": 114647,
+      "2022": 118316,
+      "2023": 125888,
+      "2024": 130042,
+      "2025": 133813
+    }
+  }
 }

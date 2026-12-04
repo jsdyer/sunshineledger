@@ -1,14 +1,17 @@
 {
   "id": "sunshineledger",
   "title": "Sunshine Ledger",
-  "description": "Explore disclosed public-sector salaries by job title in Ontario and British Columbia, or by Ontario employer.",
+  "description": "Follow public pay disclosures in Ontario, British Columbia, Alberta and Manitoba. Explore yearly medians and counts by job title, employer or ministry.",
   "category": "explorers",
   "tags": [
     "salaries",
     "public accounts",
     "Ontario",
     "British Columbia",
-    "disclosure"
+    "disclosure",
+    "Alberta",
+    "Manitoba",
+    "compensation"
   ],
   "icon": "chart-no-axes-combined",
   "url": "/sunshineledger/",
@@ -17,7 +20,7 @@
   "access": "browser",
   "data_info": {
     "mode": "snapshot",
-    "detail": "Ontario public sector salary disclosures and British Columbia’s Consolidated Revenue Fund employee salary schedules.",
+    "detail": "Ontario salary paid, B.C. provincial gross salary, Alberta government base salary and Manitoba total compensation. Thresholds and reporting periods differ.",
     "cadence": "Monthly",
     "probes": [
       {

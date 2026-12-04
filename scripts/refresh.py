@@ -1,5 +1,6 @@
 """Summarize official disclosure rows. Personal names never enter the output."""
 import argparse
+from west import collect
 from collections import defaultdict
 import csv
 from datetime import datetime, timezone
@@ -135,7 +136,7 @@ def run(cache=None):
     ids = [(p, y) for p, y, *_ in entries]
     if len(set(ids)) != len(ids) or not all(any(p == province for p, _ in ids) for province in ("ON", "BC")):
         raise ValueError("Missing province or ambiguous edition")
-    if not {(e["province"], e["year"]) for e in prior["editions"]} <= set(ids):
+    if not {(e["province"], e["year"]) for e in prior["editions"] if e["province"] in ("ON","BC")} <= set(ids):
         raise ValueError("A previous edition disappeared")
     with tempfile.TemporaryDirectory(dir=DATA.parent) as temporary:
         stage = Path(temporary)
@@ -154,6 +155,16 @@ def run(cache=None):
                 entry["mirror_name"] = source["mirror_name"]
             editions.append(entry)
             write_json(stage / f"{province.lower()}-{year}.json", table)
+        previous = {(e['province'],e['year']):e['count'] for e in prior['editions']}
+        for entry,table in collect(config,cache):
+            province,year=entry['province'],entry['year']
+            if entry['count']<previous.get((province,year),0)*.75:
+                raise ValueError(f'Unexpected coverage loss for {province} {year}')
+            editions.append(entry)
+            write_json(stage/f'{province.lower()}-{year}.json',table)
+        editions.sort(key=lambda e:(e['province'],-e['year']))
+        if not set(previous)<={(e['province'],e['year']) for e in editions}:
+            raise ValueError('A previous edition disappeared')
         count = sum(e["count"] for e in editions)
         checked = datetime.now(timezone.utc).isoformat(timespec="seconds").replace("+00:00", "Z")
         write_json(stage / "status.json", {"checked_at":checked, "count":count, "minimum_group":config["minimum_group"], "editions":editions})

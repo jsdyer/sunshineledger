@@ -117,6 +117,8 @@ def build(root=ROOT):
         page = page.replace(marker, f'<nav aria-label="Common uses">{links}</nav>' if common else "")
         datasets = []
         for name, summary, publisher, url, terms in [
+            ("Alberta government salary and severance disclosures", "Calendar-year base salary by exact position or ministry.", "Government of Alberta", config["alberta"]["page"], "https://open.alberta.ca/licence"),
+            ("Manitoba public sector compensation disclosures", "Published total compensation grouped separately by reporting schedule.", "Government of Manitoba", "https://www.gov.mb.ca/openmb/infomb/pscd.html", "https://www.gov.mb.ca/legal/copyright.html"),
             ("Ontario public sector salary disclosure", "Annual compendia for employee salaries of at least $100,000 in Ontario.", "Ontario Treasury Board Secretariat", "https://www.ontario.ca/page/public-sector-salary-disclosure", "https://www.ontario.ca/laws/statute/96p01a"),
             ("British Columbia public accounts employee salary schedules", "Annual Consolidated Revenue Fund Other Employees schedules for gross salaries of at least $75,000.", "British Columbia Ministry of Finance", config["bc_dataset"], "https://www2.gov.bc.ca/gov/content?id=A519A56BC2BF44E4A008B33FCF527F61"),
         ]:
